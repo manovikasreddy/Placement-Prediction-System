@@ -1,0 +1,307 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ========================================
+   BODY
+======================================== */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e1b4b, #312e81);
+    background-attachment: fixed;
+    color: #e2e8f0;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+header {
+    background: linear-gradient(135deg, #020617, #172554);
+    color: #ffffff;
+    padding: 45px 20px;
+    text-align: center;
+    border-bottom: 2px solid #38bdf8;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+}
+
+header h1 {
+    font-size: 2.8rem;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+header p {
+    font-size: 1.15rem;
+    color: #cbd5e1;
+    letter-spacing: 0.5px;
+}
+
+/* ========================================
+   NAVIGATION
+======================================== */
+nav {
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(12px);
+    padding: 16px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+}
+
+nav a {
+    display: inline-block;
+    color: #cbd5e1;
+    text-decoration: none;
+    margin: 0 18px;
+    padding: 8px 4px;
+    font-weight: 600;
+    font-size: 1rem;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    left: 50%;
+    bottom: 0;
+    background: linear-gradient(90deg, #38bdf8, #a78bfa);
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+nav a:hover {
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* ========================================
+   HORIZONTAL RULE
+======================================== */
+hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #38bdf8,
+        #a78bfa,
+        transparent
+    );
+    margin: 0;
+}
+
+/* ========================================
+   CONTENT CARD
+======================================== */
+.content-card {
+    padding: 40px;
+    max-width: 1050px;
+    margin: 40px auto;
+    background: rgba(255, 255, 255, 0.96);
+    color: #1e293b;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.35),
+        0 0 30px rgba(56, 189, 248, 0.08);
+    animation: fadeIn 0.8s ease-in-out;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.content-card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.4),
+        0 0 35px rgba(56, 189, 248, 0.15);
+}
+
+/* ========================================
+   HEADINGS INSIDE CONTENT
+======================================== */
+.content-card h2 {
+    color: #1e1b4b;
+    margin-bottom: 15px;
+    font-size: 1.8rem;
+}
+
+.content-card h3 {
+    color: #3730a3;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+/* ========================================
+   SCROLLABLE DATASET TABLE
+======================================== */
+.scroll-table {
+    max-height: 400px;
+    overflow-y: auto;
+    overflow-x: auto;
+    margin-top: 20px;
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 5px 15px rgba(15, 23, 42, 0.1);
+}
+
+/* Custom Scrollbar */
+.scroll-table::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.scroll-table::-webkit-scrollbar-track {
+    background: #e2e8f0;
+    border-radius: 10px;
+}
+
+.scroll-table::-webkit-scrollbar-thumb {
+    background: linear-gradient(#38bdf8, #6366f1);
+    border-radius: 10px;
+}
+
+.scroll-table::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(#0ea5e9, #4f46e5);
+}
+
+/* ========================================
+   TABLE
+======================================== */
+.scroll-table table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+/* Table Header */
+.scroll-table th {
+    padding: 13px 10px;
+    background: linear-gradient(135deg, #1e1b4b, #312e81);
+    color: #ffffff;
+    text-align: center;
+    border: 1px solid #4338ca;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+/* Table Cells */
+.scroll-table td {
+    padding: 10px;
+    text-align: center;
+    border: 1px solid #e2e8f0;
+    color: #334155;
+}
+
+/* Alternate Rows */
+.scroll-table tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+/* Hover Row */
+.scroll-table tr:hover {
+    background: linear-gradient(
+        90deg,
+        #e0f2fe,
+        #ede9fe
+    );
+    transition: 0.2s ease;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #020617;
+    color: #94a3b8;
+    margin-top: 40px;
+    border-top: 1px solid rgba(56, 189, 248, 0.3);
+    font-size: 0.9rem;
+}
+
+/* ========================================
+   BUTTON STYLE (IF USED)
+======================================== */
+button {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: #ffffff;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(79, 70, 229, 0.3);
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.5);
+}
+
+/* ========================================
+   ANIMATION
+======================================== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+@media (max-width: 768px) {
+
+    header {
+        padding: 35px 15px;
+    }
+
+    header h1 {
+        font-size: 2rem;
+    }
+
+    header p {
+        font-size: 1rem;
+    }
+
+    nav a {
+        margin: 0 7px;
+        font-size: 0.9rem;
+    }
+
+    .content-card {
+        margin: 25px 15px;
+        padding: 25px 20px;
+        border-radius: 15px;
+    }
+
+    .content-card h2 {
+        font-size: 1.5rem;
+    }
+}
