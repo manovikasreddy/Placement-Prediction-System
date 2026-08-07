@@ -1,6 +1,9 @@
+from statistics import correlation
 from src.data.load_data import load_data
 import matplotlib.pyplot as plt
 import os
+import pandas as pd
+import seaborn as sns
 
 BASE_DIR = r"C:\Users\DELL\OneDrive\Desktop\Placement Reduction system\results\images"
 os.makedirs(BASE_DIR, exist_ok=True)
@@ -45,9 +48,39 @@ def univariate_eda(df):
     plt.savefig(os.path.join(BASE_DIR, "Gender_Count.png"))
     plt.show()
 
+def bivariate(df):
+    plt.figure(figsize = (6,5))
+    plt.scatter(df["CGPA"], df["AptitudeTestScore"])
+    plt.title("CGPA vs Aptitude Test Score")
+    plt.xlabel("CGPA")
+    plt.ylabel("Aptitude Test Score")
+    plt.savefig(os.path.join(BASE_DIR, "CGPA_vs_Aptitude_Test_Score.png"))
+    plt.show()
+    plt.close()
 
+    placed = df[df["PlacementStatus"] == 1]["CGPA"]
+    not_placed = df[df["PlacementStatus"] == 0]["CGPA"]
+    plt.boxplot([placed, not_placed], label=["placed", "not_placed"])
+    plt.title("CGPA vs PlacementStatus")
+    plt.xlabel("PlacementStatus")
+    plt.ylabel("CGPA")
+    plt.savefig(os.path.join(BASE_DIR, "CGPA_vs_PlacementStatus.png"))
+    plt.show()
+
+
+def multivariate(df):
+    data = df[["CGPA", "AptitudeTestScore", "PlacementStatus"]]
+    correlation=data.corr()
+    plt.figure(figsize = (8,6))
+    sns.heatmap(correlation,annot=True,cmap="coolwarm",fmt=".2f")
+    plt.title("correlation heatmap")
+    plt.savefig(os.path.join(BASE_DIR, "correlation_heatmap.png"))
+    plt.show()
+    plt.close()
 
 if __name__ == "__main__":
     df = load_data()
     basic_eda(df)
     univariate_eda(df)
+    bivariate(df)
+    multivariate(df)

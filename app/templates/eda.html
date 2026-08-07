@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+    .container{
+        width:90%;
+        margin:auto;
+        text-align:center;
+        padding:20px;
+    }
+
+    .main-title{
+        color:white !important;
+        font-size:40px;
+        margin-bottom:40px;
+        font-weight:bold;
+    }
+
+    .section{
+        margin:50px 0;
+    }
+
+    .section h3{
+        color:white !important;
+        font-size:28px;
+        margin-bottom:20px;
+        font-weight:bold;
+    }
+
+    .section img{
+        display:block;
+        margin:20px auto;
+        width:65%;
+        max-width:700px;
+        height:auto;
+        border-radius:12px;
+        border:2px solid white;
+        box-shadow:0 6px 15px rgba(0,0,0,0.4);
+    }
+
+    hr{
+        width:80%;
+        margin:45px auto;
+        border:none;
+        border-top:2px solid rgba(255,255,255,0.5);
+    }
+</style>
+
+<div class="container">
+
+    <h1 class="main-title">Exploratory Data Analysis (EDA)</h1>
+
+    <div class="section">
+        <h3>1. CGPA Distribution</h3>
+        <img src="{{ url_for('results_images', filename='CGPA_Histogram.png') }}">
+    </div>
+
+    <hr>
+
+    <div class="section">
+        <h3>2. CGPA vs Aptitude Test Score</h3>
+        <img src="{{ url_for('results_images', filename='CGPA_vs_Aptitude_Test_Score.png') }}">
+    </div>
+
+    <hr>
+
+    <div class="section">
+        <h3>3. CGPA vs Placement Status</h3>
+        <img src="{{ url_for('results_images', filename='CGPA_vs_PlacementStatus.png') }}">
+    </div>
+
+    <hr>
+
+    <div class="section">
+        <h3>4. Correlation Heatmap</h3>
+        <img src="{{ url_for('results_images', filename='correlation_heatmap.png') }}">
+    </div>
+
+    <hr>
+
+    <div class="section">
+        <h3>5. Gender Distribution</h3>
+        <img src="{{ url_for('results_images', filename='Gender_Count.png') }}">
+    </div>
+
+    <hr>
+
+    <div class="section">
+        <h3>6. Placement Status Distribution</h3>
+        <img src="{{ url_for('results_images', filename='Placement_Status.png') }}">
+    </div>
+
+</div>
+
+{% endblock %}
