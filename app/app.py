@@ -1,6 +1,5 @@
 from flask import Flask, render_template, send_from_directory
 from src.data.load_data import load_data, get_summary
-import os
 
 app = Flask(__name__)
 
@@ -24,13 +23,5 @@ def dataset():
 @app.route("/eda")
 def eda():
     return render_template("eda.html")
-
-# Serve images from results/images
-@app.route("/results/images/<path:filename>")
-def results_images(filename):
-    # Use absolute path to be safe
-    base_dir = os.path.join(os.path.dirname(__file__), "..", "results", "images")
-    return send_from_directory(base_dir, filename)
-
 if __name__ == "__main__":
     app.run(debug=True)
