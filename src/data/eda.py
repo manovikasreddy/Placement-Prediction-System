@@ -5,7 +5,7 @@ import os
 import pandas as pd
 import seaborn as sns
 
-BASE_DIR = r"C:\Users\DELL\OneDrive\Desktop\Placement Reduction system\results\images"
+BASE_DIR = r"C:\Users\DELL\OneDrive\Desktop\Placement Reduction system\app\static\charts"
 os.makedirs(BASE_DIR, exist_ok=True)
 def basic_eda(df):
     print("First Five Rows")
